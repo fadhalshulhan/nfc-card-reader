@@ -1,8 +1,20 @@
 # NFC Card Reader
 
+[![Release](https://img.shields.io/github/v/release/fadhalshulhan/nfc-card-reader?label=release)](https://github.com/fadhalshulhan/nfc-card-reader/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.0.0%2B1-blue)](./pubspec.yaml)
+
 Production-oriented Flutter app that reads **real NFC hardware** metadata on Android and iOS, with a modular adapter architecture for Indonesian e-money cards.
 
 > **Honest limitation:** detection ≠ balance. Most Indonesian bank e-money cards (BRIZZI, Mandiri e-Money, Flazz, TapCash, etc.) protect balance behind proprietary keys / issuer APIs. This app **never fakes balances**, never cracks keys, and never claims a brand from UID alone.
+
+## Version
+
+| Place | Value |
+|---|---|
+| Flutter package (`pubspec.yaml`) | `1.0.0+1` (`version` + `build number`) |
+| GitHub Release / tag | [`v1.0.0`](https://github.com/fadhalshulhan/nfc-card-reader/releases/tag/v1.0.0) |
+
+When you bump the app, update **both** `pubspec.yaml` and a matching GitHub tag/release (for example `1.0.1+2` → tag `v1.0.1`).
 
 ## Features
 
@@ -16,15 +28,15 @@ Production-oriented Flutter app that reads **real NFC hardware** metadata on And
 ## Requirements
 
 - Flutter 3.24+ (developed with Flutter 3.44 / Dart 3.12)
-- Android device/emulator with NFC (physical NFC required for real scans)
+- Android device with NFC (physical NFC required for real scans)
 - iOS 13+ device with Core NFC (physical device; Simulator has no NFC)
 
-## Install di HP (tanpa coding)
+## Install on your phone (no coding)
 
-Lihat panduan lengkap: **[INSTALL.md](INSTALL.md)**
+Full guide: **[INSTALL.md](INSTALL.md)**
 
-- **Android:** unduh APK dari [Releases](https://github.com/fadhalshulhan/nfc-card-reader/releases) → install → aktifkan NFC → Scan Kartu
-- **iPhone:** tidak bisa sideload seperti APK; butuh Xcode / TestFlight (detail di INSTALL.md)
+- **Android:** download the APK from [Releases](https://github.com/fadhalshulhan/nfc-card-reader/releases) → install → enable NFC → Scan Kartu
+- **iPhone:** cannot sideload like an APK; use Xcode / TestFlight (see INSTALL.md)
 
 ## Setup
 

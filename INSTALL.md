@@ -1,38 +1,39 @@
-# Cara Install & Coba di HP
+# How to Install & Try on Your Phone
 
-Repo publik: https://github.com/fadhalshulhan/nfc-card-reader
+Public repo: https://github.com/fadhalshulhan/nfc-card-reader  
+App version: **1.0.0** (`pubspec.yaml` → `1.0.0+1`)
 
-NFC **hanya bekerja di HP fisik** yang punya chip NFC. Emulator / simulator biasanya tidak cukup.
+NFC only works on a **physical phone with an NFC chip**. Emulators/simulators are usually not enough.
 
 ---
 
-## Android — paling mudah (APK)
+## Android — easiest (APK)
 
-### Opsi A: Download dari GitHub Releases (disarankan)
+### Option A: Download from GitHub Releases (recommended)
 
-1. Buka: https://github.com/fadhalshulhan/nfc-card-reader/releases
-2. Unduh APK sesuai chip HP:
-   - kebanyakan HP modern: `app-arm64-v8a-release.apk`
-   - HP lama 32-bit: `app-armeabi-v7a-release.apk`
-3. Di HP: **Settings → Security** → izinkan install dari browser/Files
-4. Buka file APK → Install
-5. Aktifkan **NFC** di pengaturan HP
-6. Buka app → **Scan Kartu** → tempel kartu di belakang HP
+1. Open: https://github.com/fadhalshulhan/nfc-card-reader/releases
+2. Download the APK for your CPU:
+   - most modern phones: `app-arm64-v8a-release.apk`
+   - older 32-bit phones: `app-armeabi-v7a-release.apk`
+3. On the phone: **Settings → Security** → allow installs from browser/Files
+4. Open the APK → Install
+5. Enable **NFC** in system settings
+6. Open the app → **Scan Kartu** → hold the card against the back of the phone
 
-> Catatan: APK ini di-sign dengan **debug/release key lokal**, bukan Play Store. Android bisa menampilkan peringatan “unknown source” — itu normal untuk distribusi sideload.
+> Note: this APK is signed with a **local release key**, not Play Store. Android may warn about “unknown sources” — normal for sideload installs.
 
-### Opsi B: Via USB + Flutter (developer)
+### Option B: USB + Flutter (developers)
 
 ```bash
 git clone https://github.com/fadhalshulhan/nfc-card-reader.git
 cd nfc-card-reader
 flutter pub get
-# HP: aktifkan Developer options + USB debugging
+# Phone: enable Developer options + USB debugging
 flutter devices
 flutter run -d <android-device-id>
 ```
 
-Atau install APK yang sudah di-build:
+Or install a built APK:
 
 ```bash
 flutter build apk --release --split-per-abi
@@ -41,56 +42,56 @@ adb install build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
 ---
 
-## iPhone — tidak bisa “download APK”
+## iPhone — you cannot “download an APK”
 
-Apple **tidak mengizinkan** install IPA sembarangan seperti Android, kecuali:
+Apple does **not** allow arbitrary IPA installs like Android, except:
 
-| Cara | Butuh | Cocok untuk |
+| Method | Needs | Best for |
 |---|---|---|
-| **Xcode → Run** ke iPhone | Mac + Xcode + kabel + Apple ID | Coba sendiri (gratis, 7 hari re-sign) |
-| **TestFlight** | Apple Developer Program (berbayar ~USD 99/tahun) | Bagikan ke tester |
-| **Firebase App Distribution / Diawi** | Build IPA bertanda tangan + trust profile | Internal tes |
+| **Xcode → Run** to iPhone | Mac + Xcode + cable + Apple ID | Personal testing (free, ~7-day re-sign) |
+| **TestFlight** | Apple Developer Program (~USD 99/year) | Sharing with testers |
+| **Firebase App Distribution / Diawi** | Signed IPA + provisioning | Internal QA |
 
-### Opsi paling realistis (gratis, untuk HP sendiri)
+### Most realistic free path (your own iPhone)
 
-1. Install **Xcode** penuh (bukan hanya Command Line Tools)
+1. Install full **Xcode** (not only Command Line Tools)
 2. `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`
-3. Buka `ios/Runner.xcworkspace`
+3. Open `ios/Runner.xcworkspace`
 4. Signing & Capabilities:
-   - pilih **Personal Team** / Apple ID
-   - pastikan capability **Near Field Communication Tag Reading**
-5. Colok iPhone, Trust komputer, izinkan Developer Mode (iOS 16+)
-6. Run dari Xcode atau:
+   - select **Personal Team** / Apple ID
+   - ensure **Near Field Communication Tag Reading**
+5. Plug in iPhone, Trust computer, enable Developer Mode (iOS 16+)
+6. Run from Xcode or:
 
 ```bash
 flutter run -d <iphone-device-id>
 ```
 
-Tanpa Apple Developer Program berbayar, app biasanya hanya jalan ~7 hari lalu perlu di-install ulang dari Xcode.
+Without a paid Apple Developer Program membership, the app typically expires after ~7 days and must be reinstalled from Xcode.
 
-### Kenapa belum ada link download iPhone di Releases?
+### Why is there no iPhone download in Releases?
 
-Membangun IPA yang bisa di-install orang lain membutuhkan **sertifikat signing Apple**. Di mesin build saat ini full Xcode belum aktif, jadi release iOS belum diunggah. Android APK sudah bisa didistribusikan tanpa App Store.
+Shipping an installable IPA requires **Apple signing certificates**. This machine does not have full Xcode active for IPA distribution. Android APKs can be hosted without the App Store.
 
 ---
 
-## Layanan yang bisa “menampung” distribusi
+## Hosting / distribution options
 
 | Platform | Android APK | iOS IPA |
 |---|---|---|
-| **GitHub Releases** | ✅ (dipakai di repo ini) | ❌ tanpa signing |
-| **Firebase App Distribution** | ✅ | ✅ (perlu IPA signed) |
-| **TestFlight** | — | ✅ (best practice) |
+| **GitHub Releases** | ✅ (used in this repo) | ❌ without signing |
+| **Firebase App Distribution** | ✅ | ✅ (needs signed IPA) |
+| **TestFlight** | — | ✅ (recommended) |
 | **Play Store internal testing** | ✅ | — |
 | **Diawi / InstallOnAir** | ✅ | ✅ (IPA + profile) |
 
-Untuk sekarang: **Android = GitHub Releases**. **iPhone = Xcode/TestFlight** setelah signing siap.
+Today: **Android = GitHub Releases**. **iPhone = Xcode / TestFlight** once signing is ready.
 
 ---
 
-## Uji NFC cepat
+## Quick NFC check
 
-1. Aktifkan NFC
-2. Buka app → Scan Kartu
-3. Tempel e-money / kartu NFC fisik
-4. Harapan realistis: **kartu terdeteksi + metadata**, saldo sering **“tidak tersedia”** (protokol bank proprietary — bukan bug UI)
+1. Enable NFC
+2. Open the app → Scan Kartu
+3. Hold a physical e-money / NFC card
+4. Realistic expectation: **card detected + metadata**; balance often **unavailable** (bank proprietary protocols — not a UI bug)
