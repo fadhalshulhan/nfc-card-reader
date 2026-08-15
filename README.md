@@ -19,6 +19,13 @@ Production-oriented Flutter app that reads **real NFC hardware** metadata on And
 - Android device/emulator with NFC (physical NFC required for real scans)
 - iOS 13+ device with Core NFC (physical device; Simulator has no NFC)
 
+## Install di HP (tanpa coding)
+
+Lihat panduan lengkap: **[INSTALL.md](INSTALL.md)**
+
+- **Android:** unduh APK dari [Releases](https://github.com/fadhalshulhan/nfc-card-reader/releases) → install → aktifkan NFC → Scan Kartu
+- **iPhone:** tidak bisa sideload seperti APK; butuh Xcode / TestFlight (detail di INSTALL.md)
+
 ## Setup
 
 ```bash
