@@ -53,6 +53,8 @@ Configured:
 - `Runner.entitlements` with NFC Tag Reader Session formats (`NDEF`, `TAG`)
 - FeliCa system codes + ISO7816 select-identifiers in `Info.plist` (required before ISO18092 polling on older iOS — see flutter_nfc_kit docs)
 
+**Requires full Xcode** (not only Command Line Tools) with a signing team. NFC entitlement will not work without proper Apple Developer signing.
+
 In Xcode:
 
 1. Open `ios/Runner.xcworkspace`
@@ -60,6 +62,7 @@ In Xcode:
 3. Use a real Apple Developer team (NFC entitlement requires proper signing)
 
 ```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 flutter build ios --no-codesign
 # or on a signed device:
 flutter run -d <ios-device>
